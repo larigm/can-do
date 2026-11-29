@@ -29,6 +29,7 @@ A proposta do aplicativo é oferecer uma experiência simples e intuitiva para a
 * [x] Listar todas as tarefas agrupadas por dia, com filtros por status
 * [x] Tela de progresso (resumo, taxa de conclusão, produtividade semanal e progresso por categoria)
 * [x] Tela de perfil (resumo, ajuda, avaliar, compartilhar e excluir tarefas concluídas)
+* [x] Ícone do app e splash screen com a identidade do CanDo
 * [ ] Histórico detalhado de tarefas concluídas
 * [ ] Notificações e lembretes
 * [ ] Tema escuro
@@ -36,7 +37,7 @@ A proposta do aplicativo é oferecer uma experiência simples e intuitiva para a
 
 ## Download do APK
 
-O APK de instalação para Android está disponível na página de [Releases do repositório](https://github.com/larigm/can-do/releases).
+O APK de instalação para Android (versão 1.0.0) está disponível na página de [Releases do repositório](https://github.com/larigm/can-do/releases).
 
 Para instalar: baixe o arquivo `.apk` no celular, abra-o e autorize a instalação de fontes desconhecidas.
 
@@ -60,10 +61,10 @@ Telas necessárias para o funcionamento do app (cadastrar, visualizar, editar e 
 
 Telas do protótipo que complementam a experiência, mas o app funciona sem elas:
 
+* [x] Splash Screen (configurada com o `expo-splash-screen`)
 * [x] Todas as tarefas (`app/tasks.tsx`)
 * [x] Progresso (`app/progress.tsx`)
 * [x] Perfil (`app/profile.tsx`), adaptado a um app sem conta de usuário
-* [ ] Splash Screen
 * [ ] Login
 * [ ] Cadastro
 
@@ -122,6 +123,7 @@ erDiagram
 
 ```text
 app/            telas e rotas (Expo Router)
+assets/         ícone do app e imagens da splash screen
 components/     componentes reutilizáveis (TaskCard, WeekDaySelector, BottomTabBar...)
 constants/      tokens de tema (cores, raios, tamanhos e fontes)
 database/       schema do SQLite e funções de acesso ao banco
@@ -133,7 +135,7 @@ utils/          funções de data
 
 ## Atualizações desde o último checkpoint
 
-Depois da base visual com dados fake, o CanDo passou a ser um aplicativo completo e funcional: os dados são salvos em SQLite, o CRUD está implementado, os formulários têm validações e foram criadas as telas de Tarefas, Progresso e Perfil. Também foi gerado o APK com EAS Build.
+Depois da base visual com dados fake, o CanDo passou a ser um aplicativo completo e funcional: os dados são salvos em SQLite, o CRUD está implementado, os formulários têm validações e foram criadas as telas de Tarefas, Progresso e Perfil. Também foram configurados o ícone e a splash screen, e gerado o APK com EAS Build.
 
 ### Recursos aplicados dos módulos anteriores
 
@@ -144,6 +146,7 @@ Depois da base visual com dados fake, o CanDo passou a ser um aplicativo complet
 * **Google Fonts (Inter) e Expo Vector Icons:** tipografia do Figma e ícones de navegação, status e botões.
 * **Theme / Design Tokens:** cores, raios, tamanhos e fontes centralizados em `constants/theme.ts` e aplicados nos estilos das telas (`styles/`).
 * **APIs nativas do React Native:** `Alert` (confirmações), `Linking` (abrir links) e `Share` (compartilhamento nativo).
+* **expo-splash-screen:** splash screen e ícone do app (incluindo o ícone adaptativo do Android) configurados no `app.json`.
 * **EAS Build:** geração do APK para Android.
 
 ### Boas práticas na criação de componentes
@@ -156,14 +159,14 @@ Depois da base visual com dados fake, o CanDo passou a ser um aplicativo complet
 
 ## Planejamento de sprints
 
-O desenvolvimento do **CanDo** foi organizado em 8 sprints. As sprints 1 a 6 foram concluídas, e as demais seguem o cronograma:
+O desenvolvimento do **CanDo** foi organizado em 8 sprints. As sprints 1 a 7 foram concluídas, e a Sprint 8 corresponde à entrega:
 
 | Sprint | Período | Duração | Foco |
 |---|---|---|---|
 | 4 | 02/11 a 08/11 | 1 semana | Persistência com SQLite (concluída) |
 | 5 | 09/11 a 15/11 | 1 semana | Editar, excluir e validações (concluída) |
 | 6 | 16/11 a 25/11 | 10 dias | Estilos pendentes e telas complementares (concluída) |
-| 7 | 25/11 a 27/11 | 3 dias | Testes e build do APK |
+| 7 | 25/11 a 27/11 | 3 dias | Testes e build do APK (concluída) |
 | 8 | 27/11 a 28/11 | 2 dias | Card de destaques, vídeo e entrega |
 
 ### Sprint 1: Planejamento e prototipação (concluída)
@@ -216,7 +219,7 @@ O desenvolvimento do **CanDo** foi organizado em 8 sprints. As sprints 1 a 6 for
 * [x] Desenvolver a tela **Todas as tarefas** (agrupamento por dia e filtros por status)
 * [x] Desenvolver a tela **Progresso**
 * [x] Desenvolver a tela **Perfil**, adaptada a um app sem conta de usuário
-* [ ] Desenvolver a tela **Splash Screen** (ver justificativas)
+* [x] Configurar o ícone do app e a **Splash Screen**
 * [ ] Desenvolver as telas **Login** e **Cadastro** (ver justificativas)
 * [ ] Implementar animações e feedback visual avançado (ver justificativas)
 
@@ -229,31 +232,34 @@ Tarefas que surgiram durante a sprint e não estavam previstas:
 * [x] Permitir criar categorias personalizadas
 * [x] Corrigir a navegação do menu inferior
 
-### Sprint 7: Testes, build e estabilização (25/11 a 27/11)
+### Sprint 7: Testes, build e estabilização (concluída)
 * [x] Configurar o EAS Build (`eas.json`, pacote Android e `scheme`) e gerar um APK de teste
 * [x] Alinhar as dependências do Expo ao SDK 58 (`expo-doctor`)
-* [x] Testar o fluxo completo de tarefas e subtarefas no APK de teste
+* [x] Testar o fluxo completo de tarefas e subtarefas no APK
 * [x] Corrigir os problemas encontrados no teste (nomear subtarefas e criar categorias)
-* [ ] Testar a persistência dos dados ao reabrir o app
-* [ ] Validar com `npx tsc --noEmit`
-* [ ] Gerar o APK final com EAS Build
-* [ ] Publicar o APK como Release no GitHub
+* [x] Testar a persistência dos dados ao reabrir o app
+* [x] Validar com `npx tsc --noEmit`
+* [x] Gerar o APK final com EAS Build
+* [x] Publicar o APK como Release no GitHub
 
-### Sprint 8: Finalização e entrega (27/11 a 28/11)
+### Sprint 8: Finalização e entrega (concluída)
 * [x] Remover o arquivo de mocks, que não é mais usado
 * [x] Atualizar a documentação (marcar tarefas e justificar o que não foi feito)
-* [ ] Gerar o card de destaques do app
-* [ ] Gravar o vídeo final de apresentação
-* [ ] Entregar a versão final do aplicativo
+* [x] Gerar o card de destaques do app
+* [x] Gravar o vídeo final de apresentação
+* [x] Entregar a versão final do aplicativo
 
 ## Tarefas não implementadas e justificativas
 
 * **Login e Cadastro:** o aplicativo guarda todos os dados localmente no dispositivo (SQLite), sem backend, então não há contas de usuário para autenticar. Para suportá-los seria necessário um servidor ou um serviço como o Firebase, o que mudaria a arquitetura planejada.
-* **Splash Screen personalizada:** a tela de abertura nativa do Expo já é exibida na inicialização, e uma tela própria agregaria pouco valor funcional diante do prazo.
 * **Animações e feedback visual avançado:** as validações já retornam mensagens de erro nos campos, e o banco local responde de forma imediata, sem estados de carregamento perceptíveis.
 * **Perfil: e-mail, editar perfil, sair da conta, notificações, aparência, privacidade e idioma:** dependem de conta de usuário ou de funcionalidades futuras (lembretes e tema escuro). A tela foi adaptada ao que o app realmente suporta.
 * **Perfil e Progresso: sequência de dias e tempo por categoria:** o app não registra a data em que cada tarefa é concluída nem o tempo gasto, então esses dados não existem no banco.
 * **Histórico detalhado, notificações e tema escuro:** ficaram como trabalhos futuros para manter o escopo viável dentro do semestre.
+
+## Limitações conhecidas
+
+* A splash screen aparece levemente cortada nas laterais em versões do Android com máscara circular de splash (Android 12 ou superior). O ajuste da imagem foi identificado, mas não entrou no APK entregue porque um novo build ficaria na fila gratuita do EAS.
 
 ## Como executar o projeto
 
